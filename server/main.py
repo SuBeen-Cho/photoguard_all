@@ -67,24 +67,46 @@ STATIC_DIR.mkdir(exist_ok=True)
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 
-def apply_photoguard_protection(image: Image.Image) -> Image.Image:
+# PhotoGuard API 임포트 (선택사항)
+try:
+    from photoguard_api import protect_image_simple, PhotoGuardAPI
+    PHOTOGUARD_AVAILABLE = True
+    logger.info("PhotoGuard API 사용 가능")
+except ImportError:
+    PHOTOGUARD_AVAILABLE = False
+    logger.warning("PhotoGuard API를 사용할 수 없습니다. 기본 노이즈 방식으로 대체합니다.")
+
+
+def apply_photoguard_protection(image: Image.Image, use_real_api: bool = True) -> Image.Image:
     """
     PhotoGuard 보호 알고리즘 적용
     이미지에 보호 노이즈를 삽입합니다.
     
-    ⚠️ 현재 상태: 간단한 예시 버전 (실제 AI 모델 미사용)
+    Args:
+        image: 보호할 이미지
+        use_real_api: 실제 PhotoGuard API 사용 여부 (기본값: True)
     
-    실제 PhotoGuard AI 모델을 사용하려면:
-    1. requirements-full.txt 설치 (PyTorch, Transformers, Diffusers)
-    2. PhotoGuard 모델 다운로드 (Hugging Face 또는 GitHub)
-    3. 아래 주석 처리된 코드를 활성화하고 실제 모델 로드
-    
-    PhotoGuard AI 모델 출처:
-    - Hugging Face: https://huggingface.co/models?search=photoguard
-    - MIT PhotoGuard GitHub: https://github.com/mit-han-lab/photoguard
-    - Stable Diffusion 기반 모델 사용
+    Returns:
+        보호된 이미지
     """
+    # 실제 PhotoGuard API 사용 가능하고 요청된 경우
+    if use_real_api and PHOTOGUARD_AVAILABLE:
+        try:
+            logger.info("PhotoGuard API를 사용하여 이미지 보호 중...")
+            protected_image = protect_image_simple(
+                image,
+                perturbation_budget=0.05  # 권장값: 0.05~0.10
+            )
+            logger.info("PhotoGuard API 보호 완료")
+            return protected_image
+        except Exception as e:
+            logger.error(f"PhotoGuard API 오류: {str(e)}")
+            logger.warning("기본 노이즈 방식으로 대체합니다.")
+            # 오류 발생 시 기본 방식으로 대체
+    
+    # 기본 노이즈 방식 (fallback)
     try:
+        logger.info("기본 노이즈 방식으로 이미지 보호 중...")
         # 이미지를 numpy 배열로 변환
         img_array = np.array(image)
         
@@ -93,7 +115,6 @@ def apply_photoguard_protection(image: Image.Image) -> Image.Image:
             height, width, channels = img_array.shape
             
             # 보호 노이즈 생성 (매우 작은 노이즈)
-            # 실제 PhotoGuard는 더 복잡한 알고리즘 사용
             noise_strength = 2  # 노이즈 강도 (0-255 범위에서 매우 작은 값)
             noise = np.random.randint(
                 -noise_strength, 
@@ -109,7 +130,7 @@ def apply_photoguard_protection(image: Image.Image) -> Image.Image:
             # PIL Image로 변환
             protected_image = Image.fromarray(protected_array)
             
-            logger.info(f"보호 노이즈 적용 완료: {img_array.shape} -> {protected_array.shape}")
+            logger.info(f"기본 노이즈 적용 완료: {img_array.shape} -> {protected_array.shape}")
             return protected_image
         else:
             # Grayscale 이미지 처리
@@ -125,7 +146,7 @@ def apply_photoguard_protection(image: Image.Image) -> Image.Image:
             protected_array = np.clip(protected_array, 0, 255).astype(np.uint8)
             protected_image = Image.fromarray(protected_array, mode='L')
             
-            logger.info(f"보호 노이즈 적용 완료 (Grayscale): {img_array.shape}")
+            logger.info(f"기본 노이즈 적용 완료 (Grayscale): {img_array.shape}")
             return protected_image
             
     except Exception as e:
@@ -159,7 +180,8 @@ async def health_check():
 @app.post("/api/photoguard/process")
 async def process_image(
     file: UploadFile = File(...),
-    request_type: str = Query(default="immunize", description="요청 타입")
+    request_type: str = Query(default="immunize", description="요청 타입"),
+    use_real_api: bool = Query(default=True, description="실제 PhotoGuard API 사용 여부 (기본값: True)")
 ):
     """
     이미지 보호 처리 엔드포인트
@@ -204,7 +226,7 @@ async def process_image(
             logger.info(f"[Request {request_id}] 이미지 정보: {image.size}, {image.mode}")
             
             # 이미지 처리 (PhotoGuard 보호 적용)
-            protected_image = apply_photoguard_protection(image)
+            protected_image = apply_photoguard_protection(image, use_real_api=use_real_api)
             
             # 처리된 이미지 저장
             result_filename = f"protected_{request_id}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.jpg"

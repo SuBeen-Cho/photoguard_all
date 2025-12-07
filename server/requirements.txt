@@ -9,11 +9,19 @@ numpy>=1.24.0
 
 # PhotoGuard/Stable Diffusion 관련 (선택사항 - 실제 PhotoGuard API 사용 시)
 # 주석을 해제하여 실제 PhotoGuard API를 사용하세요
+# 
+# GPU 사용 시:
+# pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
+# 
+# CPU만 사용하는 경우:
+# pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+#
 # torch>=2.0.0
 # torchvision>=0.15.0
 # transformers>=4.30.0
 # diffusers>=0.20.0
 # accelerate>=0.20.0
+# safetensors>=0.3.0
 
 # 추가 유틸리티
 pydantic>=2.0.0

@@ -432,7 +432,8 @@ class MainActivity : AppCompatActivity() {
 
             val response = RetrofitClient.apiService.processImage(
                 file = multipartBody,
-                requestType = "immunize"
+                requestType = "immunize",
+                useRealApi = true  // PhotoGuard API 자동 사용
             )
 
             if (response.isSuccessful) {
@@ -482,10 +483,11 @@ class MainActivity : AppCompatActivity() {
                 .build()
 
             // 타임아웃 설정이 포함된 OkHttpClient 사용
+            // PhotoGuard 처리는 시간이 오래 걸릴 수 있으므로 타임아웃을 길게 설정
             val client = okhttp3.OkHttpClient.Builder()
-                .connectTimeout(30, java.util.concurrent.TimeUnit.SECONDS)
-                .readTimeout(30, java.util.concurrent.TimeUnit.SECONDS)
-                .writeTimeout(30, java.util.concurrent.TimeUnit.SECONDS)
+                .connectTimeout(60, java.util.concurrent.TimeUnit.SECONDS)  // 연결 타임아웃: 60초
+                .readTimeout(600, java.util.concurrent.TimeUnit.SECONDS)     // 읽기 타임아웃: 600초 (10분)
+                .writeTimeout(60, java.util.concurrent.TimeUnit.SECONDS)     // 쓰기 타임아웃: 60초
                 .build()
             val response = client.newCall(request).execute()
 

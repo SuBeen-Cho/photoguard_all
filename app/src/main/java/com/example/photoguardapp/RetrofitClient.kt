@@ -22,9 +22,9 @@ object RetrofitClient {
     
     private val okHttpClient = OkHttpClient.Builder()
         .addInterceptor(loggingInterceptor)
-        .connectTimeout(30, TimeUnit.SECONDS)
-        .readTimeout(30, TimeUnit.SECONDS)
-        .writeTimeout(30, TimeUnit.SECONDS)
+        .connectTimeout(60, TimeUnit.SECONDS)  // 연결 타임아웃: 60초
+        .readTimeout(600, TimeUnit.SECONDS)     // 읽기 타임아웃: 600초 (10분, PhotoGuard 처리 시간 고려)
+        .writeTimeout(60, TimeUnit.SECONDS)     // 쓰기 타임아웃: 60초
         .build()
     
     private val retrofit = Retrofit.Builder()
