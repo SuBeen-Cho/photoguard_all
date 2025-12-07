@@ -1,0 +1,30 @@
+# PhotoGuard 서버 - 전체 의존성 (실제 PhotoGuard API 사용 시)
+# Python 3.8 이상 필요 (3.10+ 권장)
+
+# FastAPI 서버 프레임워크
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-multipart==0.0.6
+pydantic>=2.0.0
+
+# 이미지 처리
+Pillow>=10.0.0
+numpy>=1.24.0
+
+# PhotoGuard/Stable Diffusion 관련
+# GPU 사용 시 CUDA 버전에 맞는 PyTorch 설치 필요
+# CPU만 사용하는 경우: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+torch>=2.0.0
+torchvision>=0.15.0
+transformers>=4.30.0
+diffusers>=0.20.0
+accelerate>=0.20.0
+safetensors>=0.3.0
+
+# 추가 유틸리티
+python-dotenv>=1.0.0
+httpx>=0.24.0
+
+# 메모리 최적화 (선택사항)
+psutil>=5.9.0
+

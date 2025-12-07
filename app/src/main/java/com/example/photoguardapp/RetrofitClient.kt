@@ -1,0 +1,45 @@
+package com.example.photoguardapp
+
+import okhttp3.OkHttpClient
+import okhttp3.logging.HttpLoggingInterceptor
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
+import java.util.concurrent.TimeUnit
+
+/**
+ * Retrofit 클라이언트 설정
+ */
+object RetrofitClient {
+    
+    // 에뮬레이터용: http://10.0.2.2:8000
+    // 실제 기기용: http://[PC_IP]:8000
+    // 실제 기기에서 사용할 경우 이 값을 PC의 IP 주소로 변경하세요
+    const val BASE_URL = "http://192.168.35.253:8000"
+    
+    private val loggingInterceptor = HttpLoggingInterceptor().apply {
+        level = HttpLoggingInterceptor.Level.BODY
+    }
+    
+    private val okHttpClient = OkHttpClient.Builder()
+        .addInterceptor(loggingInterceptor)
+        .connectTimeout(30, TimeUnit.SECONDS)
+        .readTimeout(30, TimeUnit.SECONDS)
+        .writeTimeout(30, TimeUnit.SECONDS)
+        .build()
+    
+    private val retrofit = Retrofit.Builder()
+        .baseUrl(BASE_URL)
+        .client(okHttpClient)
+        .addConverterFactory(GsonConverterFactory.create())
+        .build()
+    
+    val apiService: ApiService = retrofit.create(ApiService::class.java)
+    
+    /**
+     * 실제 기기에서 사용할 경우 PC IP 주소로 변경
+     */
+    fun updateBaseUrl(pcIpAddress: String) {
+        // 필요시 동적으로 URL 변경하는 로직 추가 가능
+    }
+}
+
