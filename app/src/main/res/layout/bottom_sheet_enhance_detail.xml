@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bottom_sheet_gradient_background"
+    android:paddingTop="24dp"
+    android:paddingStart="24dp"
+    android:paddingEnd="24dp"
+    android:paddingBottom="24dp">
+
+    <!-- 드래그 핸들 -->
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:background="@color/deep_navy"
+        android:layout_marginBottom="24dp" />
+
+    <!-- 보정 제목 -->
+    <TextView
+        android:id="@+id/enhanceTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="보정 스타일"
+        android:textSize="@dimen/text_size_title"
+        android:fontFamily="@font/bolddunggeunmo"
+        android:textColor="@color/deep_navy"
+        android:layout_marginBottom="16dp" />
+
+    <!-- 보정 전/후 비교 이미지 -->
+    <ImageView
+        android:id="@+id/enhancePreview"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:background="@color/midnight_blue"
+        android:scaleType="centerCrop"
+        android:layout_marginBottom="16dp"
+        android:contentDescription="보정 전/후 비교 이미지" />
+
+    <!-- 설명 텍스트 -->
+    <TextView
+        android:id="@+id/enhanceDescription"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="보정 스타일에 대한 설명이 여기에 표시됩니다."
+        android:textSize="@dimen/text_size_body"
+        android:fontFamily="@font/paperlogy_4regular"
+        android:textColor="@color/deep_navy"
+        android:layout_marginBottom="24dp" />
+
+    <!-- 이 보정 선택하기 버튼 -->
+    <Button
+        android:id="@+id/btnSelectEnhance"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/button_primary_height"
+        android:text="이 보정 선택하기"
+        android:textSize="@dimen/text_size_body"
+        android:fontFamily="@font/paperlogy_6semibold"
+        android:textColor="@color/light_yellow_cream"
+        android:background="@drawable/button_select_enhance_gradient"
+        android:elevation="4dp"
+        android:layout_marginBottom="12dp" />
+
+    <!-- 취소하기 버튼 -->
+    <Button
+        android:id="@+id/btnCancelEnhance"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:text="취소하기"
+        android:textSize="@dimen/text_size_body"
+        android:fontFamily="@font/paperlogy_4regular"
+        android:textColor="@color/deep_navy"
+        android:background="@drawable/button_secondary"
+        android:layout_marginBottom="16dp" />
+
+    <!-- 이 설명 다시 보지 않기 체크박스 -->
+    <CheckBox
+        android:id="@+id/checkboxDontShowAgain"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="이 설명 다시 보지 않기"
+        android:textSize="@dimen/text_size_caption"
+        android:fontFamily="@font/paperlogy_4regular"
+        android:textColor="@color/deep_navy"
+        android:buttonTint="@color/deep_navy" />
+
+</LinearLayout>
+

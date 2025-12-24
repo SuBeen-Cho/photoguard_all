@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 체크된 상태 -->
+    <item android:state_checked="true">
+        <layer-list>
+            <!-- 외부 그림자 -->
+            <item
+                android:top="2dp"
+                android:left="1dp"
+                android:right="1dp"
+                android:bottom="1dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="#20000000" />
+                    <corners android:radius="8dp" />
+                </shape>
+            </item>
+            <!-- 메인 배경 (크림색 그라데이션) -->
+            <item
+                android:top="0dp"
+                android:left="0dp"
+                android:right="0dp"
+                android:bottom="2dp">
+                <shape android:shape="rectangle">
+                    <gradient
+                        android:type="linear"
+                        android:angle="90"
+                        android:startColor="#ECEFCA"
+                        android:endColor="#D0D4A8" />
+                    <corners android:radius="8dp" />
+                    <stroke
+                        android:width="1dp"
+                        android:color="#60ECEFCA" />
+                </shape>
+            </item>
+            <!-- 상단 하이라이트 -->
+            <item
+                android:top="0dp"
+                android:left="0dp"
+                android:right="0dp"
+                android:bottom="2dp">
+                <shape android:shape="rectangle">
+                    <gradient
+                        android:type="linear"
+                        android:angle="90"
+                        android:startColor="#50FFFFFF"
+                        android:endColor="#00FFFFFF" />
+                    <corners android:radius="8dp" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <!-- 체크 안 된 상태 -->
+    <item>
+        <layer-list>
+            <!-- 외부 그림자 -->
+            <item
+                android:top="2dp"
+                android:left="1dp"
+                android:right="1dp"
+                android:bottom="1dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="#20000000" />
+                    <corners android:radius="8dp" />
+                </shape>
+            </item>
+            <!-- 메인 배경 -->
+            <item
+                android:top="0dp"
+                android:left="0dp"
+                android:right="0dp"
+                android:bottom="2dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="#40547792" />
+                    <corners android:radius="8dp" />
+                    <stroke
+                        android:width="1dp"
+                        android:color="#30ECEFCA" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>
+

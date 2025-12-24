@@ -1,5 +1,144 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <style name="Theme.PhotoguardApp" parent="Theme.AppCompat.Light.DarkActionBar" />
+    <!-- Material Design 3 테마 (밤하늘 컨셉) -->
+    <style name="Theme.PhotoguardApp" parent="Theme.Material3.Dark.NoActionBar">
+        <!-- Material3 동적 색상 시스템 -->
+        <item name="colorPrimary">@color/light_blue</item>
+        <item name="colorOnPrimary">@color/deep_navy</item>
+        <item name="colorPrimaryContainer">@color/blue_gray</item>
+        <item name="colorOnPrimaryContainer">@color/light_yellow_cream</item>
+        
+        <item name="colorSecondary">@color/light_yellow_cream</item>
+        <item name="colorOnSecondary">@color/deep_navy</item>
+        <item name="colorSecondaryContainer">@color/cream_neon</item>
+        <item name="colorOnSecondaryContainer">@color/deep_navy</item>
+        
+        <item name="colorTertiary">@color/soft_purple</item>
+        <item name="colorOnTertiary">@color/white</item>
+        <item name="colorTertiaryContainer">@color/blue_gray</item>
+        <item name="colorOnTertiaryContainer">@color/light_yellow_cream</item>
+        
+        <item name="colorError">@color/error</item>
+        <item name="colorOnError">@color/white</item>
+        <item name="colorErrorContainer">@color/error</item>
+        <item name="colorOnErrorContainer">@color/white</item>
+        
+        <!-- 배경 색상 -->
+        <item name="android:colorBackground">@color/deep_navy</item>
+        <item name="colorOnBackground">@color/light_yellow_cream</item>
+        <item name="colorSurface">@color/midnight_blue</item>
+        <item name="colorOnSurface">@color/light_yellow_cream</item>
+        <item name="colorSurfaceVariant">@color/blue_gray</item>
+        <item name="colorOnSurfaceVariant">@color/light_blue</item>
+        
+        <!-- 윈도우 색상 -->
+        <item name="android:windowBackground">@drawable/background</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        
+        <!-- 텍스트 색상 -->
+        <item name="android:textColorPrimary">@color/light_yellow_cream</item>
+        <item name="android:textColorSecondary">@color/light_blue</item>
+        
+        <!-- 기본 폰트 설정 -->
+        <item name="android:fontFamily">@font/paperlogy_4regular</item>
+        
+        <!-- 텍스트 스타일 -->
+        <item name="textAppearanceHeadline1">@style/TextAppearance.PhotoguardApp.Headline1</item>
+        <item name="textAppearanceHeadline2">@style/TextAppearance.PhotoguardApp.Headline2</item>
+        <item name="textAppearanceHeadline3">@style/TextAppearance.PhotoguardApp.Headline3</item>
+        <item name="textAppearanceHeadline4">@style/TextAppearance.PhotoguardApp.Headline4</item>
+        <item name="textAppearanceHeadline5">@style/TextAppearance.PhotoguardApp.Headline5</item>
+        <item name="textAppearanceHeadline6">@style/TextAppearance.PhotoguardApp.Headline6</item>
+        <item name="textAppearanceBody1">@style/TextAppearance.PhotoguardApp.Body1</item>
+        <item name="textAppearanceBody2">@style/TextAppearance.PhotoguardApp.Body2</item>
+        <item name="textAppearanceButton">@style/TextAppearance.PhotoguardApp.Button</item>
+        <item name="textAppearanceCaption">@style/TextAppearance.PhotoguardApp.Caption</item>
+        
+        <!-- Material3 컴포넌트 스타일 -->
+        <item name="materialButtonStyle">@style/Widget.PhotoguardApp.Button</item>
+    </style>
+    
+    <!-- 큰 제목 스타일 (SemiBold) -->
+    <style name="TextAppearance.PhotoguardApp.Headline1" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="android:fontFamily">@font/paperlogy_6semibold</item>
+        <item name="android:textSize">@dimen/text_size_large_title</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+    
+    <style name="TextAppearance.PhotoguardApp.Headline2" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:fontFamily">@font/paperlogy_6semibold</item>
+        <item name="android:textSize">@dimen/text_size_title</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+    
+    <style name="TextAppearance.PhotoguardApp.Headline3" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">@font/paperlogy_6semibold</item>
+        <item name="android:textSize">@dimen/text_size_subtitle</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+    
+    <style name="TextAppearance.PhotoguardApp.Headline4" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">@font/paperlogy_6semibold</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+    
+    <style name="TextAppearance.PhotoguardApp.Headline5" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">@font/paperlogy_6semibold</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+    
+    <style name="TextAppearance.PhotoguardApp.Headline6" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:fontFamily">@font/paperlogy_6semibold</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+    
+    <!-- 일반 텍스트 스타일 (Regular) -->
+    <style name="TextAppearance.PhotoguardApp.Body1" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/paperlogy_4regular</item>
+        <item name="android:textSize">@dimen/text_size_body</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+    
+    <style name="TextAppearance.PhotoguardApp.Body2" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/paperlogy_4regular</item>
+        <item name="android:textSize">@dimen/text_size_caption</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+    
+    <!-- 버튼 텍스트 스타일 -->
+    <style name="TextAppearance.PhotoguardApp.Button" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFamily">@font/paperlogy_4regular</item>
+        <item name="android:textSize">@dimen/text_size_body</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+    
+    <!-- 캡션 텍스트 스타일 -->
+    <style name="TextAppearance.PhotoguardApp.Caption" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:fontFamily">@font/paperlogy_4regular</item>
+        <item name="android:textSize">@dimen/text_size_caption</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+    
+    <!-- Material3 버튼 스타일 -->
+    <style name="Widget.PhotoguardApp.Button" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/light_blue</item>
+        <item name="android:textColor">@color/deep_navy</item>
+        <item name="cornerRadius">28dp</item>
+        <item name="android:elevation">8dp</item>
+    </style>
+    
+    <!-- Material Components 카드 스타일 (Material3 CardView 스타일이 없으므로 Material Components 사용) -->
+    <style name="Widget.PhotoguardApp.Card" parent="Widget.MaterialComponents.CardView">
+        <item name="cardBackgroundColor">@color/blue_gray</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">8dp</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
 </resources>

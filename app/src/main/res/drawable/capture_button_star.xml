@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 배경 원형 그라데이션 -->
+    <item>
+        <shape android:shape="oval">
+            <gradient
+                android:type="linear"
+                android:angle="135"
+                android:startColor="#FFFFE066"
+                android:endColor="#FFFFD700" />
+            <size
+                android:width="72dp"
+                android:height="72dp" />
+        </shape>
+    </item>
+    <!-- 별 모양 -->
+    <item
+        android:drawable="@drawable/star_shape"
+        android:gravity="center" />
+</layer-list>
+

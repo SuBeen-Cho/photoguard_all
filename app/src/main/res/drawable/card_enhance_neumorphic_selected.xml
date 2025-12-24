@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 내부 그림자 (눌림 효과) -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#60547792" />
+            <corners android:radius="@dimen/card_corner_radius" />
+        </shape>
+    </item>
+    <!-- 크림색 네온 테두리 -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#00FFFFFF" />
+            <corners android:radius="@dimen/card_corner_radius" />
+            <stroke
+                android:width="2dp"
+                android:color="#ECEFCA" />
+        </shape>
+    </item>
+    <!-- 상단 3D 반사 -->
+    <item
+        android:top="0dp"
+        android:left="0dp"
+        android:right="0dp"
+        android:bottom="2dp">
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="linear"
+                android:angle="270"
+                android:startColor="#20000000"
+                android:endColor="#00FFFFFF" />
+            <corners android:radius="@dimen/card_corner_radius" />
+        </shape>
+    </item>
+    <!-- 크림색 내부 글로우 -->
+    <item
+        android:top="2dp"
+        android:left="2dp"
+        android:right="2dp"
+        android:bottom="2dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#10ECEFCA" />
+            <corners android:radius="@dimen/card_corner_radius" />
+        </shape>
+    </item>
+</layer-list>
+

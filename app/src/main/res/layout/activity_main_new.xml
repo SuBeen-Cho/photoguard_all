@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/background_night_sky_gradient"
+    android:fitsSystemWindows="true">
+
+    <!-- ViewPager2 (카메라/보정 페이지) -->
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/viewPager"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/bottomTabArea" />
+
+    <!-- 하단 탭 영역 (그라데이션 배경) -->
+    <RelativeLayout
+        android:id="@+id/bottomTabArea"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/bottom_tab_height"
+        android:background="@drawable/downbar2"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:layout_alignParentBottom="true"
+        android:elevation="4dp">
+
+        <LinearLayout
+            android:id="@+id/tabContainer"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <FrameLayout
+                android:id="@+id/tabCameraContainer"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+
+                <TextView
+                    android:id="@+id/tabCamera"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="카메라"
+                    android:textSize="16sp"
+                    android:fontFamily="@font/paperlogy_4regular"
+                    android:textColor="@color/text_primary"
+                    android:gravity="center"
+                    android:clickable="true"
+                    android:focusable="true" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/tabEnhanceContainer"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+
+                <TextView
+                    android:id="@+id/tabEnhance"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="보정"
+                    android:textSize="16sp"
+                    android:fontFamily="@font/paperlogy_4regular"
+                    android:textColor="@color/blue_gray"
+                    android:gravity="center"
+                    android:clickable="true"
+                    android:focusable="true" />
+            </FrameLayout>
+        </LinearLayout>
+        
+        <!-- 탭 인디케이터 (애니메이션용) -->
+        <View
+            android:id="@+id/tabIndicator"
+            android:layout_width="80dp"
+            android:layout_height="3dp"
+            android:layout_alignParentBottom="true"
+            android:layout_alignParentStart="true"
+            android:layout_marginBottom="5dp"
+            android:background="@drawable/tab_indicator" />
+    </RelativeLayout>
+
+</RelativeLayout>
+

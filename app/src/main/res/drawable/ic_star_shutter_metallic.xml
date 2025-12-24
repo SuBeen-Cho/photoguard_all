@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    
+    <!-- 그림자 레이어 (약간 오프셋) -->
+    <path
+        android:fillColor="#40000000"
+        android:pathData="M12.5,2.5L15.59,8.76L22.5,9.77L17.5,14.64L18.68,21.52L12.5,18.27L6.32,21.52L7.5,14.64L2.5,9.77L9.41,8.76L12.5,2.5Z" />
+    
+    <!-- 메인 별 (그라데이션 효과를 위한 중간 톤) -->
+    <path
+        android:fillColor="#94B4C1"
+        android:pathData="M12,2L15.09,8.26L22,9.27L17,14.14L18.18,21.02L12,17.77L5.82,21.02L7,14.14L2,9.27L8.91,8.26L12,2Z" />
+    
+    <!-- 하이라이트 (상단 부분) -->
+    <path
+        android:fillColor="#ECEFCA"
+        android:pathData="M12,2L15.09,8.26L22,9.27L17,14.14L12,10.5L7,14.14L2,9.27L8.91,8.26L12,2Z" />
+    
+    <!-- 최상단 글로우 -->
+    <path
+        android:fillColor="#80F5FFA0"
+        android:pathData="M12,2L14.5,7L12,6L9.5,7L12,2Z" />
+</vector>

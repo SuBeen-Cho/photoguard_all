@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- 카메라 플립 아이콘 (명확한 양방향 화살표) -->
+    <path
+        android:fillColor="#ECEFCA"
+        android:pathData="M15,12c0,1.66 -1.34,3 -3,3s-3,-1.34 -3,-3s1.34,-3 3,-3S15,10.34 15,12zM12,3C6.48,3 2,7.48 2,13c0,1.54 0.36,2.98 0.97,4.29L1,23l6.71,-1.97C9.02,21.64 10.46,22 12,22c5.52,0 10,-4.48 10,-10S17.52,3 12,3z" />
+    <path
+        android:fillColor="#ECEFCA"
+        android:pathData="M7.5,12l2.5,-2.5l1.5,1.5L9.5,12l2,2l-1.5,1.5L7.5,12zM16.5,12l-2.5,2.5l-1.5,-1.5L14.5,12l-2,-2l1.5,-1.5L16.5,12z" />
+</vector>

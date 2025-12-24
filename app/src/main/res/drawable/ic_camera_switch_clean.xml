@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Material Icons 스타일 - 카메라 전환 아이콘 (명확한 화살표) -->
+    <path
+        android:fillColor="#ECEFCA"
+        android:pathData="M15.5,4.5l-1.5,1.5l1.5,1.5C16.33,7.33 17,8.13 17,9c0,1.38 -1.12,2.5 -2.5,2.5H9.5l2.5,-2.5H7v-1h5l-2.5,-2.5h5c1.38,0 2.5,1.12 2.5,2.5c0,0.87 -0.67,1.67 -1.5,2.5z" />
+</vector>

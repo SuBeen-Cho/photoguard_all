@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 클릭 시 (pressed) - 채도 높은 블루 -->
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#34ccfa" />
+            <corners android:radius="@dimen/corner_radius_button" />
+        </shape>
+    </item>
+    <!-- 기본 상태 - 어두운 블루 톤 -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#213448" />
+            <corners android:radius="@dimen/corner_radius_button" />
+        </shape>
+    </item>
+</selector>
+

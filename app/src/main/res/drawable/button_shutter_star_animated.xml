@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    
+    <aapt:attr name="android:drawable">
+        <layer-list>
+            <!-- 외부 글로우 -->
+            <item>
+                <shape android:shape="oval">
+                    <solid android:color="#40ECEFCA" />
+                    <size
+                        android:width="72dp"
+                        android:height="72dp" />
+                </shape>
+            </item>
+            <!-- 메인 버튼 -->
+            <item>
+                <shape android:shape="oval">
+                    <gradient
+                        android:type="linear"
+                        android:angle="135"
+                        android:startColor="#213448"
+                        android:centerColor="#547792"
+                        android:endColor="#94B4C1" />
+                    <size
+                        android:width="72dp"
+                        android:height="72dp" />
+                </shape>
+            </item>
+            <!-- 별 아이콘 -->
+            <item>
+                <vector
+                    android:width="24dp"
+                    android:height="24dp"
+                    android:viewportWidth="24"
+                    android:viewportHeight="24">
+                    <path
+                        android:name="starIcon"
+                        android:fillColor="#ECEFCA"
+                        android:pathData="M12,2L15.09,8.26L22,9.27L17,14.14L18.18,21.02L12,17.77L5.82,21.02L7,14.14L2,9.27L8.91,8.26L12,2Z" />
+                </vector>
+            </item>
+        </layer-list>
+    </aapt:attr>
+    
+    <!-- 별 경로 애니메이션 -->
+    <target android:name="starIcon">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="600"
+                android:propertyName="pathData"
+                android:valueFrom="M12,2L15.09,8.26L22,9.27L17,14.14L18.18,21.02L12,17.77L5.82,21.02L7,14.14L2,9.27L8.91,8.26L12,2Z"
+                android:valueTo="M12,4L14.5,9.5L20.5,10.5L16.5,14.5L17.5,20.5L12,17.5L6.5,20.5L7.5,14.5L3.5,10.5L9.5,9.5L12,4Z"
+                android:valueType="pathType"
+                android:interpolator="@android:anim/accelerate_decelerate_interpolator"
+                android:repeatCount="infinite"
+                android:repeatMode="reverse" />
+        </aapt:attr>
+    </target>
+    
+</animated-vector>
+

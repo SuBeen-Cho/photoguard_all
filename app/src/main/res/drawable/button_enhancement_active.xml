@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#80F5FFA0">
+    <item>
+        <shape android:shape="rectangle">
+            <!-- 더 확실한 라이트 옐로우 그라데이션 (오퍼시티 없이) -->
+            <gradient
+                android:type="linear"
+                android:angle="90"
+                android:startColor="#F5FFA0"
+                android:centerColor="#F0FF90"
+                android:endColor="#ECEFCA" />
+            <corners android:radius="@dimen/corner_radius_button" />
+        </shape>
+    </item>
+</ripple>

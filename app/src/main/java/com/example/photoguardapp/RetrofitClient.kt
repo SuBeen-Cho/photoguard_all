@@ -14,7 +14,7 @@ object RetrofitClient {
     // 에뮬레이터용: http://10.0.2.2:8000
     // 실제 기기용: http://[PC_IP]:8000
     // 실제 기기에서 사용할 경우 이 값을 PC의 IP 주소로 변경하세요
-    const val BASE_URL = "http://192.168.35.253:8000"
+    const val BASE_URL = "http://223.194.139.47:8000"
     
     private val loggingInterceptor = HttpLoggingInterceptor().apply {
         level = HttpLoggingInterceptor.Level.BODY

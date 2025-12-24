@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- 튜토리얼 화면용 어두운 오버레이 (90%) -->
+    <solid android:color="#E6000000" />
+</shape>
+

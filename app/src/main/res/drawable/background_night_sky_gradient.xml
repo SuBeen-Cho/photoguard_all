@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 수직 그라데이션 배경 -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="linear"
+                android:angle="270"
+                android:startColor="#213448"
+                android:centerColor="#547792"
+                android:endColor="#94B4C1" />
+        </shape>
+    </item>
+    <!-- 미세한 노이즈 텍스처 오버레이 -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#08FFFFFF" />
+        </shape>
+    </item>
+</layer-list>
+

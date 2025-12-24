@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="@dimen/card_enhance_width"
+    android:layout_height="@dimen/card_enhance_height"
+    android:orientation="vertical"
+    android:background="@drawable/card_enhance_neumorphic_v2"
+    android:paddingStart="8dp"
+    android:paddingEnd="8dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="12dp"
+    android:layout_marginEnd="16dp"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center"
+    android:elevation="2dp">
+
+    <!-- 썸네일 이미지 -->
+    <FrameLayout
+        android:layout_width="88dp"
+        android:layout_height="88dp"
+        android:background="@drawable/card_thumbnail_rounded"
+        android:clipToPadding="false"
+        android:clipChildren="false">
+        
+        <ImageView
+            android:id="@+id/cardThumbnail"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/card_thumbnail_rounded"
+            android:backgroundTint="@color/midnight_blue"
+            android:scaleType="centerCrop"
+            android:contentDescription="보정 스타일 썸네일"
+            android:clipToOutline="true" />
+        
+        <!-- 블루 톤 오버레이 -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/card_thumbnail_overlay_blue" />
+    </FrameLayout>
+
+    <!-- 제목 -->
+    <TextView
+        android:id="@+id/cardTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:textSize="13sp"
+        android:fontFamily="@font/paperlogy_6semibold"
+        android:textColor="@color/text_primary"
+        android:gravity="center"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:singleLine="true"
+        android:shadowColor="#AA000000"
+        android:shadowDx="0"
+        android:shadowDy="2"
+        android:shadowRadius="4" />
+
+</LinearLayout>
+

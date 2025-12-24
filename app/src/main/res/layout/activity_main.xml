@@ -1,86 +1,253 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#f8f9fa"
-    android:fillViewport="true">
+    android:background="@drawable/gradient_background">
 
+    <!-- 카메라 미리보기 -->
+    <androidx.camera.view.PreviewView
+        android:id="@+id/cameraPreview"
+        android:layout_width="match_parent"
+        android:layout_height="300dp"
+        android:layout_below="@id/topBar"
+        android:layout_above="@id/bottomControls"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_centerHorizontal="true" />
+
+    <!-- 이미지 미리보기 (촬영/선택 후 표시) -->
+    <com.example.photoguardapp.FaceDetectionImageView
+        android:id="@+id/imagePreview"
+        android:layout_width="match_parent"
+        android:layout_height="300dp"
+        android:layout_below="@id/topBar"
+        android:layout_above="@id/bottomControls"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:scaleType="fitCenter"
+        android:adjustViewBounds="true"
+        android:maxWidth="1000dp"
+        android:maxHeight="1000dp"
+        android:visibility="gone"
+        android:contentDescription="선택된 이미지 미리보기" />
+
+    <!-- 상단 제목 및 상태 바 -->
     <LinearLayout
+        android:id="@+id/topBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:background="@drawable/panel_background"
+        android:padding="20dp"
+        android:layout_alignParentTop="true"
+        android:layout_margin="16dp">
 
-        <!-- 제목 -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="📸 PhotoGuard - 이미지 변조 방지"
+            android:text="✨ PhotoGuard"
             android:textSize="24sp"
             android:textStyle="bold"
-            android:textColor="#2c3e50"
+            android:textColor="@color/text_light"
             android:gravity="center"
-            android:padding="16dp" />
+            />
 
-        <!-- 안내문 -->
         <TextView
-            android:id="@+id/guideText"
+            android:id="@+id/statusText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="사진을 촬영하거나 갤러리에서 선택하면 자동으로 보호 처리가 진행됩니다."
-            android:textSize="14sp"
-            android:textColor="#7f8c8d"
+            android:text="카메라 준비 중..."
+            android:textSize="16sp"
+            android:textColor="@color/text_light"
             android:gravity="center"
-            android:padding="8dp"
-            android:layout_marginBottom="16dp" />
+            android:layout_marginTop="8dp"
+            />
+    </LinearLayout>
 
-        <!-- 사진 촬영/선택 버튼 -->
-        <Button
-            android:id="@+id/btnSelectPhoto"
+    <!-- 진행률 표시 (처리 중일 때만 표시) -->
+    <LinearLayout
+        android:id="@+id/layoutProgress"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone"
+        android:background="@drawable/progress_background"
+        android:padding="20dp"
+        android:layout_below="@id/topBar"
+        android:layout_marginTop="16dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp">
+
+        <TextView
+            android:id="@+id/progressStageText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="📷 사진 촬영/선택"
+            android:text="처리 준비 중..."
             android:textSize="16sp"
             android:textStyle="bold"
-            android:textColor="#ffffff"
-            android:background="#3498db"
-            android:padding="16dp"
-            android:layout_marginBottom="16dp" />
+            android:textColor="@color/text_light"
+            android:layout_marginBottom="8dp"
+            />
 
-        <!-- 이미지 미리보기 -->
-        <ImageView
-            android:id="@+id/imagePreview"
-            android:layout_width="match_parent"
-            android:layout_height="300dp"
-            android:scaleType="centerCrop"
-            android:background="#e0e0e0"
-            android:contentDescription="선택된 이미지 미리보기"
-            android:layout_marginBottom="16dp" />
-
-        <!-- 진행률 표시 -->
         <ProgressBar
             android:id="@+id/progressBar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             style="?android:attr/progressBarStyleHorizontal"
-            android:indeterminate="true"
-            android:visibility="gone"
+            android:max="100"
+            android:progress="0"
+            android:progressTint="@color/star_glow"
+            android:progressBackgroundTint="@color/dark_gray_soft"
             android:layout_marginBottom="8dp" />
 
-        <!-- 상태 메시지 -->
-        <TextView
-            android:id="@+id/statusText"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="대기 중..."
-            android:textSize="16sp"
-            android:textColor="#2c3e50"
-            android:gravity="center"
-            android:padding="8dp"
-            android:minHeight="48dp" />
+            android:orientation="horizontal">
 
+            <TextView
+                android:id="@+id/progressPercentText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0%"
+                android:textSize="14sp"
+                android:textColor="@color/text_light"
+                />
+
+            <TextView
+                android:id="@+id/progressMessageText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text=""
+                android:textSize="14sp"
+                android:textColor="@color/text_light"
+                android:gravity="end"
+                android:maxLines="1"
+                android:ellipsize="end"
+                />
+        </LinearLayout>
     </LinearLayout>
 
-</ScrollView>
+    <!-- 필터 선택 레이아웃 (Meitu 보정 모드일 때만 표시) -->
+    <LinearLayout
+        android:id="@+id/layoutFilterSelection"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone"
+        android:background="@drawable/panel_background"
+        android:padding="20dp"
+        android:layout_above="@id/bottomControls"
+        android:layout_marginBottom="16dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp">
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🎨 필터 선택"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_light"
+            android:layout_marginBottom="16dp"
+            />
+
+        <Spinner
+            android:id="@+id/spinnerFilter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp"
+            android:textSize="16sp"
+            android:background="@color/light_yellow_soft"
+            />
+
+        <CheckBox
+            android:id="@+id/checkboxProtect"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🔒 PhotoGuard 보호 적용"
+            android:textSize="16sp"
+            android:textColor="@color/text_light"
+            android:checked="true"
+            android:layout_marginTop="16dp"
+            />
+
+        <Button
+            android:id="@+id/btnStartEnhancement"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="✨ 보정 시작"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/button_yellow_background"
+            android:padding="18dp"
+            android:layout_marginTop="20dp"
+            />
+    </LinearLayout>
+
+    <!-- 하단 컨트롤 버튼들 -->
+    <LinearLayout
+        android:id="@+id/bottomControls"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:background="@drawable/panel_background"
+        android:padding="28dp"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="16dp">
+
+        <!-- 갤러리 버튼 -->
+        <ImageButton
+            android:id="@+id/btnGallery"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:src="@android:drawable/ic_menu_gallery"
+            android:background="@drawable/button_icon_background"
+            android:contentDescription="갤러리에서 선택"
+            android:layout_marginEnd="32dp"
+            android:tint="@color/text_dark" />
+
+        <!-- 촬영 버튼 (별 모양) -->
+        <ImageButton
+            android:id="@+id/btnCapture"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:contentDescription="사진 촬영"
+            android:background="@drawable/capture_button_star"
+            android:scaleType="fitCenter" />
+
+        <!-- Meitu 보정 버튼 -->
+        <ImageButton
+            android:id="@+id/btnMeituEnhance"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:src="@android:drawable/ic_menu_edit"
+            android:background="@drawable/button_icon_background"
+            android:contentDescription="Meitu 보정"
+            android:layout_marginStart="32dp"
+            android:tint="@color/text_dark" />
+    </LinearLayout>
+
+    <!-- 취소 버튼 (이미지 미리보기 모드일 때만 표시) -->
+    <ImageButton
+        android:id="@+id/btnCancel"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:src="@android:drawable/ic_menu_close_clear_cancel"
+        android:background="@drawable/button_icon_background"
+        android:contentDescription="취소"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentEnd="true"
+        android:layout_margin="16dp"
+        android:visibility="gone"
+        android:tint="@color/text_light" />
+
+</RelativeLayout>

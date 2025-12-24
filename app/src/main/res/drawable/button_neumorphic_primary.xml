@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#30ECEFCA">
+    <item>
+        <layer-list>
+            <!-- 외부 그림자 (아래쪽) -->
+            <item
+                android:top="4dp"
+                android:left="2dp"
+                android:right="2dp"
+                android:bottom="2dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="#20000000" />
+                    <corners android:radius="@dimen/corner_radius_button" />
+                </shape>
+            </item>
+            <!-- 메인 버튼 (그라데이션) -->
+            <item
+                android:top="0dp"
+                android:left="0dp"
+                android:right="0dp"
+                android:bottom="4dp">
+                <shape android:shape="rectangle">
+                    <gradient
+                        android:type="linear"
+                        android:angle="90"
+                        android:startColor="#34ccfa"
+                        android:endColor="#94B4C1" />
+                    <corners android:radius="@dimen/corner_radius_button" />
+                    <stroke
+                        android:width="2dp"
+                        android:color="#60FFFFFF" />
+                </shape>
+            </item>
+            <!-- 상단 하이라이트 (메탈릭 효과) -->
+            <item
+                android:top="0dp"
+                android:left="0dp"
+                android:right="0dp"
+                android:bottom="4dp">
+                <shape android:shape="rectangle">
+                    <gradient
+                        android:type="linear"
+                        android:angle="90"
+                        android:startColor="#60FFFFFF"
+                        android:endColor="#00FFFFFF" />
+                    <corners android:radius="@dimen/corner_radius_button" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</ripple>
+

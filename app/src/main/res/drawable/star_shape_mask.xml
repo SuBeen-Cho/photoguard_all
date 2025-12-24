@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="80dp"
+    android:height="80dp"
+    android:viewportWidth="80"
+    android:viewportHeight="80">
+    <!-- 별 모양 (채워진) -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M40,4L46.27,26.78L69.05,33.05L46.27,39.32L40,62.1L33.73,39.32L10.95,33.05L33.73,26.78L40,4Z" />
+</vector>

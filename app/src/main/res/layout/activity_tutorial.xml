@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/tutorial_background">
+
+    <!-- 건너뛰기 버튼 -->
+    <TextView
+        android:id="@+id/btnSkip"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentEnd="true"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        android:text="건너뛰기"
+        android:textSize="@dimen/text_size_small"
+        android:fontFamily="@font/paperlogy_4regular"
+        android:textColor="#547792"
+        android:padding="12dp"
+        android:clickable="true"
+        android:focusable="true"
+        />
+
+    <!-- ViewPager2 -->
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/viewPager"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/layoutBottom" />
+
+    <!-- 하단 영역 -->
+    <LinearLayout
+        android:id="@+id/layoutBottom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:orientation="vertical"
+        android:paddingBottom="80dp"
+        android:gravity="center">
+
+        <!-- 다음/시작하기 버튼 -->
+        <Button
+            android:id="@+id/btnNext"
+            android:layout_width="@dimen/button_primary_width"
+            android:layout_height="@dimen/button_primary_height"
+            android:text="다음"
+            android:textSize="@dimen/text_size_body"
+            android:fontFamily="@font/paperlogy_4regular"
+            android:textColor="@color/text_on_light"
+            android:background="@drawable/button_neumorphic_primary"
+            android:elevation="6dp" />
+
+        <!-- 인디케이터 -->
+        <LinearLayout
+            android:id="@+id/indicatorLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:orientation="horizontal"
+            android:gravity="center" />
+    </LinearLayout>
+
+</RelativeLayout>
+

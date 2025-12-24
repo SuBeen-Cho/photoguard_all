@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#50ECEFCA">
+    <item>
+        <layer-list>
+            <!-- 외부 글로우 (아래쪽) -->
+            <item
+                android:top="6dp"
+                android:left="3dp"
+                android:right="3dp"
+                android:bottom="3dp">
+                <shape android:shape="oval">
+                    <solid android:color="#40ECEFCA" />
+                </shape>
+            </item>
+            <!-- 별 모양 외부 링 (메탈릭 그라데이션) -->
+            <item>
+                <shape android:shape="oval">
+                    <gradient
+                        android:type="linear"
+                        android:angle="135"
+                        android:startColor="#213448"
+                        android:centerColor="#547792"
+                        android:endColor="#94B4C1" />
+                    <size
+                        android:width="72dp"
+                        android:height="72dp" />
+                </shape>
+            </item>
+            <!-- 네온-크림 아웃라인 -->
+            <item
+                android:width="68dp"
+                android:height="68dp"
+                android:gravity="center">
+                <shape android:shape="oval">
+                    <solid android:color="#00000000" />
+                    <stroke
+                        android:width="2dp"
+                        android:color="#ECEFCA" />
+                </shape>
+            </item>
+            <!-- 내부 그라데이션 (딥 블루 → 라이트 블루 → 크림) -->
+            <item
+                android:width="64dp"
+                android:height="64dp"
+                android:gravity="center">
+                <shape android:shape="oval">
+                    <gradient
+                        android:type="linear"
+                        android:angle="90"
+                        android:startColor="#213448"
+                        android:centerColor="#547792"
+                        android:endColor="#94B4C1" />
+                </shape>
+            </item>
+            <!-- 상단 하이라이트 (메탈릭 반사) -->
+            <item
+                android:width="64dp"
+                android:height="32dp"
+                android:gravity="top|center_horizontal">
+                <shape android:shape="oval">
+                    <gradient
+                        android:type="linear"
+                        android:angle="90"
+                        android:startColor="#60FFFFFF"
+                        android:endColor="#00FFFFFF" />
+                </shape>
+            </item>
+            <!-- 내부 글로우 (크림 네온) -->
+            <item
+                android:width="60dp"
+                android:height="60dp"
+                android:gravity="center">
+                <shape android:shape="oval">
+                    <solid android:color="#30ECEFCA" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</ripple>
+

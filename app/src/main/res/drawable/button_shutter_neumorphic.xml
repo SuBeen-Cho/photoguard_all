@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#40ECEFCA">
+    <item>
+        <layer-list>
+            <!-- 외부 그림자 (아래쪽) -->
+            <item
+                android:top="6dp"
+                android:left="3dp"
+                android:right="3dp"
+                android:bottom="3dp">
+                <shape android:shape="oval">
+                    <solid android:color="#30000000" />
+                </shape>
+            </item>
+            <!-- 외부 링 (메탈릭 그라데이션) -->
+            <item>
+                <shape android:shape="oval">
+                    <gradient
+                        android:type="linear"
+                        android:angle="135"
+                        android:startColor="#94B4C1"
+                        android:centerColor="#6A5ACD"
+                        android:endColor="#547792" />
+                    <size
+                        android:width="80dp"
+                        android:height="80dp" />
+                </shape>
+            </item>
+            <!-- 내부 원 (약간 들어간 느낌) -->
+            <item
+                android:width="72dp"
+                android:height="72dp"
+                android:gravity="center">
+                <shape android:shape="oval">
+                    <gradient
+                        android:type="linear"
+                        android:angle="90"
+                        android:startColor="#213448"
+                        android:endColor="#1A2A3A" />
+                </shape>
+            </item>
+            <!-- 상단 하이라이트 (메탈릭 반사) -->
+            <item
+                android:width="72dp"
+                android:height="36dp"
+                android:gravity="top|center_horizontal">
+                <shape android:shape="oval">
+                    <gradient
+                        android:type="linear"
+                        android:angle="90"
+                        android:startColor="#40FFFFFF"
+                        android:endColor="#00FFFFFF" />
+                </shape>
+            </item>
+            <!-- 크림색 악센트 글로우 (준비 상태) -->
+            <item
+                android:width="68dp"
+                android:height="68dp"
+                android:gravity="center">
+                <shape android:shape="oval">
+                    <solid android:color="#20ECEFCA" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</ripple>
+

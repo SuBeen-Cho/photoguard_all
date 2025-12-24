@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 활성화된 상태 - 크림 옐로우 -->
+    <item android:state_enabled="true" android:color="#ECEFCA" />
+    <!-- 비활성화된 상태 - 회색 -->
+    <item android:color="#FF547792" />
+</selector>

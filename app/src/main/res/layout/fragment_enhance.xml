@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/background"
+    android:fitsSystemWindows="true">
+    
+    <!-- 어두운 오버레이 (보정 화면 전체) -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/background_enhance_overlay" />
+
+    <!-- 상단 상태 바 (카메라처럼) -->
+    <LinearLayout
+        android:id="@+id/topStatusBar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/top_bar_height"
+        android:orientation="horizontal"
+        android:background="@drawable/topbar3"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp"
+        android:gravity="center_vertical"
+        android:elevation="8dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="AI 보정"
+            android:textSize="22sp"
+            android:fontFamily="@font/bolddunggeunmo"
+            android:textColor="@color/text_primary"
+            android:shadowColor="#CC000000"
+            android:shadowDx="0"
+            android:shadowDy="2"
+            android:shadowRadius="6" />
+
+        <TextView
+            android:id="@+id/statusText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="보정 준비 완료"
+            android:textSize="14sp"
+            android:fontFamily="@font/paperlogy_4regular"
+            android:textColor="@color/text_secondary"
+            android:shadowColor="#AA000000"
+            android:shadowDx="0"
+            android:shadowDy="2"
+            android:shadowRadius="4" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:layout_marginTop="@dimen/top_bar_height"
+        android:layout_marginBottom="0dp">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="24dp">
+
+
+        <!-- 이미지 미리보기/선택 영역 (뉴모피즘) -->
+        <RelativeLayout
+            android:id="@+id/imagePreviewArea"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/image_preview_height"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/card_preview_neumorphic"
+            android:clickable="true"
+            android:focusable="true"
+            android:elevation="6dp">
+
+            <com.example.photoguardapp.FaceDetectionImageView
+                android:id="@+id/imagePreview"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_margin="8dp"
+                android:scaleType="fitCenter"
+                android:visibility="gone"
+                android:contentDescription="선택된 이미지" />
+
+            <LinearLayout
+                android:id="@+id/emptyState"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:visibility="visible">
+
+                <ImageView
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:src="@drawable/button2"
+                    android:alpha="0.9"
+                    android:layout_marginBottom="16dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="이미지를 선택하려면\n이 영역을 누르세요"
+                    android:textSize="@dimen/text_size_body"
+                    android:fontFamily="@font/paperlogy_4regular"
+                    android:textColor="@color/text_secondary"
+                    android:gravity="center"
+                    android:shadowColor="#CC000000"
+                    android:shadowDx="0"
+                    android:shadowDy="3"
+                    android:shadowRadius="6" />
+            </LinearLayout>
+
+            <!-- 진행률 표시 (이미지 미리보기 위에 오버레이) -->
+            <LinearLayout
+                android:id="@+id/layoutProgress"
+                android:layout_width="280dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                android:background="@drawable/progress_background"
+                android:padding="20dp"
+                android:layout_centerInParent="true"
+                android:elevation="10dp"
+                android:alpha="0.0"
+                android:gravity="center">
+
+                <TextView
+                    android:id="@+id/progressStageText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="처리 준비 중..."
+                    android:textSize="16sp"
+                    android:fontFamily="@font/paperlogy_6semibold"
+                    android:textColor="@color/text_primary"
+                    android:layout_marginBottom="8dp" />
+
+                <ProgressBar
+                    android:id="@+id/progressBar"
+                    android:layout_width="match_parent"
+                    android:layout_height="8dp"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:max="100"
+                    android:progress="0"
+                    android:progressTint="@color/light_blue"
+                    android:progressBackgroundTint="@color/blue_gray"
+                    android:layout_marginBottom="8dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/progressPercentText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0%"
+                        android:textSize="14sp"
+                        android:fontFamily="@font/paperlogy_4regular"
+                        android:textColor="@color/text_primary" />
+
+                    <TextView
+                        android:id="@+id/progressMessageText"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text=""
+                        android:textSize="14sp"
+                        android:fontFamily="@font/paperlogy_4regular"
+                        android:textColor="@color/text_secondary"
+                        android:gravity="end"
+                        android:maxLines="1"
+                        android:ellipsize="end" />
+                </LinearLayout>
+            </LinearLayout>
+        </RelativeLayout>
+
+        <!-- 보정 선택 영역 -->
+        <LinearLayout
+            android:id="@+id/enhanceSelectionArea"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_below="@id/imagePreviewArea"
+            android:layout_marginTop="24dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="보정 스타일 선택"
+                android:textSize="@dimen/text_size_subtitle"
+                android:fontFamily="@font/paperlogy_6semibold"
+                android:textColor="@color/text_primary"
+                android:layout_marginBottom="16dp"
+                android:shadowColor="#CC000000"
+                android:shadowDx="0"
+                android:shadowDy="3"
+                android:shadowRadius="6" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/enhanceCardContainer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingEnd="16dp">
+
+                    <!-- 보정 카드들은 동적으로 추가됨 -->
+                </LinearLayout>
+            </HorizontalScrollView>
+        </LinearLayout>
+
+        <!-- Photoguard 보정 포함 체크박스 -->
+        <LinearLayout
+            android:id="@+id/checkboxArea"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_below="@id/enhanceSelectionArea"
+            android:layout_marginTop="24dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <!-- 체크박스 컨테이너 (배경 포함) -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/checkbox_custom_background"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp"
+                android:elevation="8dp">
+
+                <CheckBox
+                    android:id="@+id/checkboxProtect"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:text=""
+                    android:buttonTint="@color/cream_neon"
+                    android:checked="true"
+                    android:scaleX="1.2"
+                    android:scaleY="1.2" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_toEndOf="@id/checkboxProtect"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="12dp"
+                    android:text="Photoguard 보정 입히기"
+                    android:textSize="@dimen/text_size_body"
+                    android:fontFamily="@font/paperlogy_6semibold"
+                    android:textColor="@color/text_primary"
+                    android:shadowColor="#CC000000"
+                    android:shadowDx="0"
+                    android:shadowDy="2"
+                    android:shadowRadius="6" />
+            </RelativeLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="8dp"
+                android:text="추가적인 보안/보호 보정이 함께 적용됩니다."
+                android:textSize="@dimen/text_size_small"
+                android:fontFamily="@font/paperlogy_4regular"
+                android:textColor="@color/text_secondary"
+                android:shadowColor="#AA000000"
+                android:shadowDx="0"
+                android:shadowDy="2"
+                android:shadowRadius="4" />
+        </LinearLayout>
+
+        <!-- 보정 시작하기 버튼 -->
+        <Button
+            android:id="@+id/btnStartEnhancement"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/button_primary_height"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="16dp"
+            android:text="START !"
+            android:textSize="20sp"
+            android:fontFamily="@font/bolddunggeunmo"
+            android:textColor="@color/button_enhancement_text_selector"
+            android:background="@drawable/button_enhancement_selector"
+            android:backgroundTint="@null"
+            android:elevation="8dp"
+            android:enabled="false"
+            android:stateListAnimator="@null"
+            android:layout_below="@id/checkboxArea"
+            android:shadowColor="#80000000"
+            android:shadowDx="0"
+            android:shadowDy="4"
+            android:shadowRadius="8" />
+
+        </RelativeLayout>
+
+    </ScrollView>
+
+</FrameLayout>
+

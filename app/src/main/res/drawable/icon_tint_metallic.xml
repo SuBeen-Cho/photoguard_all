@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 메탈릭 그라데이션 효과를 위한 tint -->
+    <!-- 실제로는 아이콘 자체에 그라데이션을 적용하기 위해 별도 drawable 사용 -->
+    <item android:color="#ECEFCA" />
+</selector>

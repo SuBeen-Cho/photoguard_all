@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- 하단 버튼 배경: 어두운 블루블랙 (투명도 80%) -->
+    <solid android:color="#CC1A2A3A" />
+</shape>
+

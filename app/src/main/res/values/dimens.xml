@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 여백 -->
+    <dimen name="margin_screen">16dp</dimen>
+    <dimen name="margin_section">24dp</dimen>
+    <dimen name="margin_component">16dp</dimen>
+    <dimen name="margin_small">8dp</dimen>
+    
+    <!-- 버튼 크기 -->
+    <dimen name="button_primary_width">280dp</dimen>
+    <dimen name="button_primary_height">64dp</dimen>
+    <dimen name="button_icon_size">48dp</dimen>
+    <dimen name="button_capture_size">80dp</dimen>
+    <dimen name="button_gallery_size">48dp</dimen>
+    
+    <!-- 카드 크기 -->
+    <dimen name="card_enhance_width">140dp</dimen>
+    <dimen name="card_enhance_height">140dp</dimen>
+    <dimen name="card_corner_radius">16dp</dimen>
+    
+    <!-- 모서리 -->
+    <dimen name="corner_radius_button">32dp</dimen>
+    <dimen name="corner_radius_card">16dp</dimen>
+    <dimen name="corner_radius_image">12dp</dimen>
+    
+    <!-- 텍스트 크기 -->
+    <dimen name="text_size_large_title">32sp</dimen>
+    <dimen name="text_size_title">24sp</dimen>
+    <dimen name="text_size_subtitle">18sp</dimen>
+    <dimen name="text_size_body">16sp</dimen>
+    <dimen name="text_size_caption">14sp</dimen>
+    <dimen name="text_size_small">12sp</dimen>
+    
+    <!-- 레이아웃 크기 -->
+    <dimen name="top_bar_height">72dp</dimen>
+    <dimen name="bottom_tab_height">56dp</dimen>
+    <dimen name="bottom_button_area_height">120dp</dimen>
+    <dimen name="tutorial_illustration_size">240dp</dimen>
+    <dimen name="image_preview_height">400dp</dimen>
+</resources>
+

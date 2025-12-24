@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#40FFFFFF">
+    <item>
+        <layer-list>
+            <!-- 외부 원 (그라데이션 - 밤하늘 느낌) -->
+            <item>
+                <shape android:shape="oval">
+                    <gradient
+                        android:type="linear"
+                        android:angle="135"
+                        android:startColor="#94B4C1"
+                        android:centerColor="#6A5ACD"
+                        android:endColor="#547792" />
+                    <size
+                        android:width="80dp"
+                        android:height="80dp" />
+                </shape>
+            </item>
+            <!-- 중간 원 (그림자 효과) -->
+            <item
+                android:width="76dp"
+                android:height="76dp"
+                android:gravity="center">
+                <shape android:shape="oval">
+                    <solid android:color="#E0213448" />
+                </shape>
+            </item>
+            <!-- 내부 원 (딥 네이비) -->
+            <item
+                android:width="72dp"
+                android:height="72dp"
+                android:gravity="center">
+                <shape android:shape="oval">
+                    <solid android:color="#213448" />
+                </shape>
+            </item>
+            <!-- 내부 작은 원 (하이라이트) -->
+            <item
+                android:width="68dp"
+                android:height="68dp"
+                android:gravity="center">
+                <shape android:shape="oval">
+                    <solid android:color="#1A2A3A" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</ripple>

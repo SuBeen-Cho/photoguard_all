@@ -1,10 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
+    <!-- 기본 색상 -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    
+    <!-- 딥블루 톤 기본 색상 -->
+    <color name="deep_navy">#213448</color> <!-- 딥 네이비 -->
+    <color name="blue_gray">#547792</color> <!-- 블루 그레이 -->
+    <color name="light_blue">#94B4C1</color> <!-- 라이트 블루 -->
+    <color name="sky_blue_point">#34ccfa</color> <!-- 포인트 하늘색 -->
+    <color name="light_yellow_cream">#ECEFCA</color> <!-- 라이트 옐로우/크림 -->
+    <color name="cream_neon">#F5FFA0</color> <!-- 크림 네온 (밝은 버전) -->
+    
+    <!-- 보조 색상 -->
+    <color name="midnight_blue">#1A2A3A</color> <!-- 미드나이트 블루 -->
+    <color name="soft_purple">#6A5ACD</color> <!-- 소프트 퍼플 -->
+    
+    <!-- 상태 색상 -->
+    <color name="success">#4CAF50</color> <!-- 성공 -->
+    <color name="warning">#FFC107</color> <!-- 경고 -->
+    <color name="error">#F44336</color> <!-- 에러 -->
+    
+    <!-- 텍스트 색상 -->
+    <color name="text_primary">#ECEFCA</color> <!-- 주요 텍스트 -->
+    <color name="text_secondary">#94B4C1</color> <!-- 보조 텍스트 -->
+    <color name="text_disabled">#547792</color> <!-- 비활성 텍스트 -->
+    <color name="text_on_light">#213448</color> <!-- 밝은 배경 위 텍스트 -->
+    
+    <!-- 배경 색상 -->
+    <color name="background_primary">#213448</color> <!-- 주요 배경 -->
+    <color name="background_secondary">#1A2A3A</color> <!-- 보조 배경 -->
+    <color name="background_card">#547792</color> <!-- 카드 배경 -->
+    
+    <!-- 버튼 색상 -->
+    <color name="button_primary">#94B4C1</color> <!-- 주요 버튼 -->
+    <color name="button_secondary">#547792</color> <!-- 보조 버튼 -->
+    <color name="button_disabled">#547792</color> <!-- 비활성 버튼 -->
+    
+    <!-- 호환성을 위한 기존 색상 (점진적 제거 예정) -->
+    <color name="light_yellow">#ECEFCA</color>
+    <color name="light_yellow_soft">#ECEFCA</color>
+    <color name="dark_gray">#213448</color>
+    <color name="dark_gray_soft">#547792</color>
+    <color name="gradient_start">#213448</color>
+    <color name="gradient_mid">#547792</color>
+    <color name="gradient_end">#ECEFCA</color>
+    <color name="star_glow">#ECEFCA</color>
+    <color name="button_yellow">#94B4C1</color>
+    <color name="panel_background">#E6213448</color> <!-- 90% 투명도 -->
+    <color name="text_light">#ECEFCA</color>
+    <color name="text_dark">#213448</color>
+    
+    <!-- 튜토리얼 배경 색상 -->
+    <color name="tutorial_background">#E8F0F5</color> <!-- 채도 매우 낮은 밝은 하늘색 -->
 </resources>

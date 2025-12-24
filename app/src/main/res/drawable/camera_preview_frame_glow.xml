@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 외부 글로우 -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#20ECEFCA" />
+            <corners android:radius="14dp" />
+        </shape>
+    </item>
+    <!-- 메인 프레임 (메탈릭) -->
+    <item
+        android:top="2dp"
+        android:left="2dp"
+        android:right="2dp"
+        android:bottom="2dp">
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="linear"
+                android:angle="135"
+                android:startColor="#40547792"
+                android:endColor="#30447792" />
+            <corners android:radius="12dp" />
+            <stroke
+                android:width="1dp"
+                android:color="#60ECEFCA" />
+        </shape>
+    </item>
+    <!-- 내부 그림자 -->
+    <item
+        android:top="3dp"
+        android:left="3dp"
+        android:right="3dp"
+        android:bottom="3dp">
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="linear"
+                android:angle="90"
+                android:startColor="#20000000"
+                android:endColor="#00FFFFFF" />
+            <corners android:radius="11dp" />
+        </shape>
+    </item>
+</layer-list>
+
